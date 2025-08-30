@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Item - Store Inventory Management{% endblock %}
+
+{% block content %}
+    <h2>Edit Item</h2>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="name">Item Name:</label>
+            <input type="text" id="name" name="name" value="{{ item.name }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="category">Category:</label>
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Electronics" {% if item.category == 'Electronics' %}selected{% endif %}>Electronics</option>
+                <option value="Office Supplies" {% if item.category == 'Office Supplies' %}selected{% endif %}>Office Supplies</option>
+                <option value="Kitchen" {% if item.category == 'Kitchen' %}selected{% endif %}>Kitchen</option>
+                <option value="Furniture" {% if item.category == 'Furniture' %}selected{% endif %}>Furniture</option>
+                <option value="Clothing" {% if item.category == 'Clothing' %}selected{% endif %}>Clothing</option>
+                <option value="Books" {% if item.category == 'Books' %}selected{% endif %}>Books</option>
+                <option value="Sports" {% if item.category == 'Sports' %}selected{% endif %}>Sports</option>
+                <option value="Other" {% if item.category == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="price">Price ($):</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" value="{{ item.price }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" min="0" value="{{ item.quantity }}" required>
+        </div>
+        
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Update Item</button>
+            <a href="{{ url_for('index') }}" class="btn btn-warning">Cancel</a>
+        </div>
+    </form>
+{% endblock %}
